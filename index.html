@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phone Location Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>📍 Phone Location Tracker</h1>
+                <p class="subtitle">Real-time GPS tracking with interactive map</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <button id="startBtn" class="btn btn-primary">
+                    <span class="btn-icon">▶</span>
+                    Start Tracking
+                </button>
+                <button id="stopBtn" class="btn btn-secondary" disabled>
+                    <span class="btn-icon">⏸</span>
+                    Stop Tracking
+                </button>
+                <button id="clearBtn" class="btn btn-danger">
+                    <span class="btn-icon">🗑</span>
+                    Clear History
+                </button>
+            </div>
+
+            <!-- Status Bar -->
+            <div class="status-bar" id="statusBar">
+                <span class="status-indicator"></span>
+                <span id="statusText">Ready to track</span>
+            </div>
+
+            <!-- Map Container -->
+            <div class="map-container">
+                <div id="map"></div>
+                <div class="map-overlay" id="mapOverlay">
+                    <div class="overlay-content">
+                        <div class="loader"></div>
+                        <p>Click "Start Tracking" to begin</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location Info Cards -->
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">🌐</div>
+                    <div class="info-content">
+                        <h3>Latitude</h3>
+                        <p id="latitude">--</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🌍</div>
+                    <div class="info-content">
+                        <h3>Longitude</h3>
+                        <p id="longitude">--</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🎯</div>
+                    <div class="info-content">
+                        <h3>Accuracy</h3>
+                        <p id="accuracy">--</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">⚡</div>
+                    <div class="info-content">
+                        <h3>Speed</h3>
+                        <p id="speed">--</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">⛰️</div>
+                    <div class="info-content">
+                        <h3>Altitude</h3>
+                        <p id="altitude">--</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🕐</div>
+                    <div class="info-content">
+                        <h3>Last Update</h3>
+                        <p id="timestamp">--</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location History -->
+            <div class="history-section">
+                <h2>📜 Location History</h2>
+                <div class="history-list" id="historyList">
+                    <p class="empty-state">No location history yet. Start tracking to see your movement.</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>© 2025 Phone Location Tracker | Built with HTML, CSS & JavaScript</p>
+            <p class="privacy-note">🔒 Your location data is only stored locally in your browser</p>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
